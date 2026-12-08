@@ -12,6 +12,7 @@ import {
   Shield,
   X,
 } from 'lucide-react';
+import Image from 'next/image';
 import {useEffect, useState} from 'react';
 import {SITE_CONFIG, openMainWebsite} from '@/lib/site-config';
 
@@ -275,10 +276,15 @@ export default function ConversionFooter() {
           />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div>
-              <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC]">
-                {SITE_CONFIG.brandName}
-              </span>
-              <p className="mt-2 text-base sm:text-lg text-slate-300">
+              <Image
+                src="/logo.png"
+                alt={`${SITE_CONFIG.brandName} logo`}
+                width={196}
+                height={56}
+                referrerPolicy="no-referrer"
+                className="h-11 sm:h-13 w-auto object-contain"
+              />
+              <p className="mt-2.5 text-base sm:text-lg text-slate-300">
                 {SITE_CONFIG.tagline}
               </p>
             </div>
@@ -286,9 +292,13 @@ export default function ConversionFooter() {
             <button
               type="button"
               onClick={openMainWebsite}
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-md bg-[#E50914] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#F8FAFC] shadow-lg shadow-[#E50914]/20 transition-all duration-150 hover:bg-[#f6121d] active:scale-[0.99] whitespace-nowrap shrink-0 cursor-pointer min-h-[48px]"
+              className="group relative inline-flex w-full sm:w-auto items-center justify-center overflow-hidden rounded-md bg-gradient-to-b from-[#FFE01B] to-[#FFB300] px-6 py-3.5 text-sm sm:text-base font-bold text-[#0A0C10] shadow-lg shadow-[#FFD604]/25 ring-1 ring-[#FFE85C]/50 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-[#FFEA47] hover:to-[#FFC414] hover:shadow-xl hover:shadow-[#FFD604]/45 hover:ring-2 hover:ring-[#FFF394]/80 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 whitespace-nowrap shrink-0 cursor-pointer min-h-[48px]"
             >
-              Browse the full site →
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full motion-reduce:hidden"
+              />
+              <span className="relative z-10">Browse the full site →</span>
             </button>
           </div>
         </div>
@@ -298,9 +308,19 @@ export default function ConversionFooter() {
       <footer className="border-t border-white/10 bg-[#0A0C10]">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-            <p className="text-sm font-medium text-[#F8FAFC]">
-              © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brandName}
-            </p>
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/logo.png"
+                alt={`${SITE_CONFIG.brandName} logo`}
+                width={126}
+                height={36}
+                referrerPolicy="no-referrer"
+                className="h-8 w-auto object-contain shrink-0"
+              />
+              <p className="text-sm font-medium text-slate-300">
+                © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brandName}
+              </p>
+            </div>
 
             <nav
               aria-label="Legal and support sections"

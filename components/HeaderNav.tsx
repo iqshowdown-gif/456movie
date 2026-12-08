@@ -98,12 +98,21 @@ export default function HeaderNav() {
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0C10]/92 backdrop-blur-md">
         <div className="mx-auto flex h-14 sm:h-16 max-w-[1200px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Logo */}
           <a
             href="#top"
-            className="font-display text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-white transition-colors"
+            aria-label={`${SITE_CONFIG.brandName} home`}
+            className="inline-flex items-center shrink-0 transition-opacity hover:opacity-90"
           >
-            {SITE_CONFIG.brandName}
+            <Image
+              src="/logo.png"
+              alt={`${SITE_CONFIG.brandName} logo`}
+              width={154}
+              height={44}
+              priority
+              referrerPolicy="no-referrer"
+              className="h-9 sm:h-11 w-auto object-contain"
+            />
           </a>
 
           {/* Zone 2: Clean Anchor Navigation */}

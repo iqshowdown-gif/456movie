@@ -43,9 +43,13 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={openMainWebsite}
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-md bg-[#E50914] px-7 py-3.5 text-base font-semibold text-[#F8FAFC] shadow-lg shadow-[#E50914]/25 transition-all duration-150 hover:bg-[#f6121d] active:scale-[0.99] whitespace-nowrap cursor-pointer min-h-[48px]"
+              className="group relative inline-flex w-full sm:w-auto items-center justify-center overflow-hidden rounded-md bg-gradient-to-b from-[#FFE01B] to-[#FFB300] px-7 py-3.5 text-base font-bold text-[#0A0C10] shadow-lg shadow-[#FFD604]/25 ring-1 ring-[#FFE85C]/50 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-[#FFEA47] hover:to-[#FFC414] hover:shadow-xl hover:shadow-[#FFD604]/45 hover:ring-2 hover:ring-[#FFF394]/80 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 whitespace-nowrap cursor-pointer min-h-[48px]"
             >
-              ► Visit Main Website &gt;
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full motion-reduce:hidden"
+              />
+              <span className="relative z-10">► Visit Main Website &gt;</span>
             </button>
           </div>
 
